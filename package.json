@@ -1,7 +1,10 @@
 {
-  "name": "smallnuke",
+  "name": "rpdev-antinuke-bot",
   "version": "2.0.0",
-  "description": "Solid single-process, zero-DB Discord guard with adaptive action, timing, and context defense.",
+  "license": "MIT",
+  "author": "Rp Dev Studios <https://ranvirpardeshi.vercel.app>",
+  "homepage": "https://ranvirpardeshi.vercel.app",
+  "description": "Rp Dev Studios Antinuke Bot — solid single-process, zero-DB Discord antinuke guard.",
   "main": "src/index.js",
   "engines": {
     "node": ">=20.0.0"

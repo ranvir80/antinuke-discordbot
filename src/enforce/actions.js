@@ -1,3 +1,8 @@
+/*
+ * Rp Dev Studios Antinuke Bot
+ * Copyright (c) 2026 Rp Dev Studios — https://ranvirpardeshi.vercel.app
+ * Licensed under the MIT License (see LICENSE)
+ */
 'use strict';
 
 const { Routes, ChannelType } = require('discord.js');
@@ -16,7 +21,7 @@ const IGNORED_REST_CODES = new Set([
 ]);
 
 function formatReason(code) {
-  return `[smallnuke] ${code}`.slice(0, POLICY.LIMITS.AUDIT_REASON_MAX_LEN);
+  return `[antinuke | ranvirpardeshi.vercel.app] ${code}`.slice(0, POLICY.LIMITS.AUDIT_REASON_MAX_LEN);
 }
 
 function supportsSlowmode(channel) {

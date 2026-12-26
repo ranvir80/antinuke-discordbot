@@ -1,3 +1,8 @@
+/*
+ * Rp Dev Studios Antinuke Bot
+ * Copyright (c) 2026 Rp Dev Studios — https://ranvirpardeshi.vercel.app
+ * Licensed under the MIT License (see LICENSE)
+ */
 'use strict';
 
 const { Client, GatewayIntentBits, Partials, Options, PermissionFlagsBits } = require('discord.js');
@@ -238,6 +243,7 @@ function createGuardBot(config, logger, { clientOverride = null } = {}) {
 
   client.once('clientReady', async () => {
     logger.info(null, 'READY', `logged in as ${client.user.tag}`, {
+      brand: 'Rp Dev Studios (https://ranvirpardeshi.vercel.app)',
       guilds: client.guilds.cache.size,
       dryRun: config.dryRun,
     });

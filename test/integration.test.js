@@ -15,7 +15,7 @@ function makeSnowflake(ms) {
 class FakeClient extends EventEmitter {
   constructor() {
     super();
-    this.user = { id: 'selfbot', tag: 'SmallNuke#0001' };
+    this.user = { id: 'selfbot', tag: 'AntinukeBot#0001' };
     this.guilds = { cache: new Map() };
     this.rest = { patch: async () => {}, put: async () => {}, delete: async () => {} };
   }

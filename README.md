@@ -1,6 +1,8 @@
-# SmallNuke
+# Rp Dev Studios Antinuke Bot
 
-A solid single-process, zero-DB Discord guard built for drop-in anti-nuke, anti-escalation, anti-raid, anti-spam, webhook, external-app, and adaptive slowmode protection.
+Built by **Rp Dev Studios** — [ranvirpardeshi.vercel.app](https://ranvirpardeshi.vercel.app)
+
+A solid single-process, zero-DB Discord antinuke bot built for drop-in anti-nuke, anti-escalation, anti-raid, anti-spam, webhook, external-app, and adaptive slowmode protection.
 
 No database. No dashboard. No slash-command setup. Configure your token, place the bot role properly, run it in `DRY_RUN=true` to verify logs, then switch to live mode.
 
@@ -8,7 +10,7 @@ No database. No dashboard. No slash-command setup. Configure your token, place t
 
 ## How It Works
 
-Instead of a single blended heat number where normal chat triggers fake raids and admin multipliers weaken security, SmallNuke separates every decision across **3 axes**:
+Instead of a single blended heat number where normal chat triggers fake raids and admin multipliers weaken security, Rp Dev Studios Antinuke Bot separates every decision across **3 axes**:
 
 1. **Action (Intent via Diff):** Inspects actual permission bitfields and setting diffs (`old` vs `new` snapshots first, Audit Log fallback). Cosmetic edits (role colors, names, icon changes, Discord embed unfurls) and defensive actions (removing `Administrator`, denying channel perms) are **never** penalized.
 2. **Timing (Cadence & Dual Horizons):** Tracks both **fast bursts** (5–15s) and **slow-drip attacks** (2–5m), plus inter-arrival cadence jitter to catch scripted wipes.
@@ -67,7 +69,7 @@ Discord **strictly enforces** role position from top to bottom. No bot can ban, 
 
 ```text
 [ 1 ]  Server Owner                    ← Always immune (cannot be touched by any bot)
-[ 2 ]  SmallNuke (bot role)            ← PUT SMALLNUKE RIGHT HERE (as high as possible!)
+[ 2 ]  Antinuke Bot (bot role)         ← PUT ANTINUKE BOT RIGHT HERE (as high as possible!)
 [ 3 ]  Co-Owner / Head Admin           ← Can be stopped if compromised
 [ 4 ]  Admin / Mod / Staff Roles       ← Can be quarantined / banned / reverted
 [ 5 ]  Other Bots (Ticket / Music etc.)← Can be contained if compromised
@@ -76,10 +78,10 @@ Discord **strictly enforces** role position from top to bottom. No bot can ban, 
 ```
 
 **Common mistakes to avoid:**
-- **Putting SmallNuke below Admin/Mod roles:** A compromised admin or mod bot **cannot** be stripped, kicked, or banned by SmallNuke.
-- **Putting SmallNuke below another bot's managed role:** SmallNuke cannot edit that bot's integration permissions or remove it if hijacked.
-- **Leaving missing permissions:** On startup (`clientReady`) and `guildCreate`, SmallNuke logs a `PERM_AUDIT` warning listing every missing recommended permission.
-- **Server-level 2FA tip:** Enable **Require 2FA for moderator actions** in Discord *Server Settings → Safety Setup* alongside SmallNuke so stolen mod passwords cannot trigger destructive actions in the first place.
+- **Putting Antinuke Bot below Admin/Mod roles:** A compromised admin or mod bot **cannot** be stripped, kicked, or banned by Antinuke Bot.
+- **Putting Antinuke Bot below another bot's managed role:** Antinuke Bot cannot edit that bot's integration permissions or remove it if hijacked.
+- **Leaving missing permissions:** On startup (`clientReady`) and `guildCreate`, Antinuke Bot logs a `PERM_AUDIT` warning listing every missing recommended permission.
+- **Server-level 2FA tip:** Enable **Require 2FA for moderator actions** in Discord *Server Settings → Safety Setup* alongside Antinuke Bot so stolen mod passwords cannot trigger destructive actions in the first place.
 
 ### 3. Install & Configure
 
@@ -121,7 +123,7 @@ npm start
 
 ## Tuning Policy Constants
 
-All thresholds, sliding windows, cache caps, TTLs, and recovery limits live in one place: [src/policy.js](file:///home/ranvirpardeshi/code01/smallnuke/src/policy.js).
+All thresholds, sliding windows, cache caps, TTLs, and recovery limits live in one place: [src/policy.js](src/policy.js).
 
 Highlights you may want to adjust for unusually large/small servers:
 - `POLICY.NUKE.LIMITS` — fast (`10–15s`) and slow (`2–5m`) action limits per category.
@@ -142,7 +144,7 @@ Highlights you may want to adjust for unusually large/small servers:
 ## Project Layout
 
 ```text
-smallnuke/
+rpdev-antinuke-bot/
 ├── index.js                         # Convenience launcher (node index.js)
 ├── src/
 │   ├── index.js                     # Env loading, logger, process signals
@@ -162,3 +164,7 @@ smallnuke/
 
 - **Low RAM:** `MessageManager: 0`, tight member/user caches (`300`), compact bitflag message edit cache (`{ h, f }`), and hard-bounded LRU/TTL maps swept every 5 seconds.
 - **Low CPU:** ASCII fast path skips Unicode `NFKC` and URL/invite regexes on ordinary chat; inline hash normalization avoids extra string allocations; coalesced audit & webhook REST calls prevent request storms.
+
+## License
+
+MIT © [Rp Dev Studios](https://ranvirpardeshi.vercel.app) — see [LICENSE](LICENSE)

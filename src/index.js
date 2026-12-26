@@ -1,3 +1,8 @@
+/*
+ * Rp Dev Studios Antinuke Bot
+ * Copyright (c) 2026 Rp Dev Studios — https://ranvirpardeshi.vercel.app
+ * Licensed under the MIT License (see LICENSE)
+ */
 'use strict';
 
 require('dotenv').config();
@@ -34,6 +39,9 @@ function loadConfig(env = process.env) {
 
 const config = loadConfig();
 const logger = createLogger({ level: config.logLevel, dryRun: config.dryRun });
+logger.info(null, 'BOOT', 'Rp Dev Studios Antinuke Bot — https://ranvirpardeshi.vercel.app', {
+  dryRun: config.dryRun,
+});
 const bot = createGuardBot(config, logger);
 
 let exiting = false;
