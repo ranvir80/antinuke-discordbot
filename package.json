@@ -1,0 +1,19 @@
+{
+  "name": "smallnuke",
+  "version": "2.0.0",
+  "description": "Solid single-process, zero-DB Discord guard with adaptive action, timing, and context defense.",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dry-run": "DRY_RUN=true node src/index.js",
+    "test": "node --test test/*.test.js",
+    "check": "node --check index.js && node --check src/index.js && find src test -name '*.js' -exec node --check {} +"
+  },
+  "dependencies": {
+    "discord.js": "^14.18.0",
+    "dotenv": "^16.4.7"
+  }
+}
