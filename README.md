@@ -1,96 +1,81 @@
-# Rp Dev Studios Antinuke Bot
+<div align="center">
 
-Built by **Rp Dev Studios** — [ranvirpardeshi.vercel.app](https://ranvirpardeshi.vercel.app)
+# 🛡️ Rp Dev Studios Antinuke Bot
 
-A solid single-process, zero-DB Discord antinuke bot built for drop-in anti-nuke, anti-escalation, anti-raid, anti-spam, webhook, external-app, and adaptive slowmode protection.
+**Drop-in, zero-database Discord server security — simple to set up, built to stop nukes, raids & spam.**
 
-No database. No dashboard. No slash-command setup. Configure your token, place the bot role properly, run it in `DRY_RUN=true` to verify logs, then switch to live mode.
+[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A5%2020.0.0-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![discord.js](https://img.shields.io/badge/discord.js-v14-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.js.org/)
+[![Database](https://img.shields.io/badge/Database-None%20(Zero--DB)-0EA5E9?style=for-the-badge)](#)
+[![Dry--Run Safe](https://img.shields.io/badge/Default-DRY__RUN%20Safe-F59E0B?style=for-the-badge)](#-configuration-env)
+[![License](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
 
----
+Built by **Rp Dev Studios** · [ranvirpardeshi.vercel.app](https://ranvirpardeshi.vercel.app)
 
-## How It Works
+**[⚡ Quick Start](#-quick-start)** · **[▶️ Start & Stop](#-start-stop--check)** · **[⚙️ Config](#-configuration-env)** · **[📘 Full Architecture Docs](ARCHITECTURE.md)**
 
-Instead of a single blended heat number where normal chat triggers fake raids and admin multipliers weaken security, Rp Dev Studios Antinuke Bot separates every decision across **3 axes**:
-
-1. **Action (Intent via Diff):** Inspects actual permission bitfields and setting diffs (`old` vs `new` snapshots first, Audit Log fallback). Cosmetic edits (role colors, names, icon changes, Discord embed unfurls) and defensive actions (removing `Administrator`, denying channel perms) are **never** penalized.
-2. **Timing (Cadence & Dual Horizons):** Tracks both **fast bursts** (5–15s) and **slow-drip attacks** (2–5m), plus inter-arrival cadence jitter to catch scripted wipes.
-3. **Context (Live Guild Posture & Probation):** Each server moves automatically between 4 postures based solely on verified hostile signals (never normal chat):
-
-```text
-NORMAL ──(confirmed escalation / anomaly)──► HEIGHTENED ──(multi-actor wave / raid)──► LOCKDOWN
-  ▲                                                                                        │
-  └───────────────(queue drained + calm)─── RECOVERY ◄────────(5 min calm)────────────────┘
-```
-
-### The 5 Independent Engines
-
-| Engine | What It Protects Against | Key Safeguards |
-| :--- | :--- | :--- |
-| **Anti-Nuke** | Mass channel/role deletes, bans, kicks, prunes, webhook/channel/role creation bursts, slow-drip & distributed combo attacks | Hybrid exact dual windows + isolated **User-Level (`actorNuke`, 90s half-life)** & **Guild-Level (`guildNuke`, 45s half-life)** exponential-decay heat; zero admin/mod discounts on destructive actions; 1-strike `MemberPrune` stop; distributed lockdown quarantines all contributors and bans heavy ones; deduped provisional state + audit crediting; wider ban/kick budget for `VerifiedBot` / `TRUSTED_BOT_IDS` (still capped on deletes). |
-| **Anti-Escalation** | Silent `Administrator`/dangerous perm grants, channel overwrites, member role escalations, AutoMod rule deletion, vanity/security hijacks, fresh `Admin` bot adds | Snapshot-first BigInt bitfield diffing; Audit Log `$add` fallback for uncached members; auto-reverts unauthorized role/overwrite/member-role/guild/AutoMod changes; inspects bots immediately on join. |
-| **Anti-Raid** | Coordinated join raids (new **and** aged accounts) | **Join-only** (decoupled from chat!); EMA rolling baseline + memberCount scaling; shared avatar hash, username prefix, and account-age cluster forensics; retroactive burst action; native `PUT /guilds/:id/incident-actions` with ownership tracking so it never overwrites a manual admin lock. |
-| **Anti-Spam / Webhook / Ext-App** | Message floods, alternating A/B/A/B dupes, cross-channel copy-paste raids, edit-injected invites, rogue webhooks, User-Install external apps | Fast ASCII text scanner; compact bitflag edit cache (~64 bytes/msg); ignores pure Discord embed unfurls & pagination edits; catches plain-text bot floods; coalesced `guild.fetchWebhooks()` resolver; never deletes `ChannelFollower` or owner webhooks blindly (burst-deletes + alerts if owner token looks hijacked); surgical ext-app ladder (msg → user timeout → thread lock → parent last resort). |
-| **Slowmode & Recovery** | Channel floods, mid-nuke rate-limit waste, stuck slowmodes | Per-channel rate limiter + raid floor; **5-second tick** steps down and restores slowmode even in completely quiet channels; drops tracking immediately if staff manually changes slowmode; P2 channel shell recreation gated behind calm grace (`4s`) and capped (`2/tick`, `10/min`, `429` backoff). |
-
-### Enforcement Priority Order
-
-```text
-P0 Stop the bleeding   → strip manageable dangerous roles → verify remaining perms → ban/kick if still dangerous
-P1 Contain             → incident-actions raid lock, bulkDelete spam burst, timeout, kill rogue webhook
-P2 Recover (gated)     → revert role/overwrite/member-role/guild/AutoMod diffs, recreate deleted channel shells
-P3 Cleanup             → slowmode step-down/restore, unlock expired thread/ext-app locks, LRU/TTL cache sweep
-```
+</div>
 
 ---
 
-## Requirements
+## ✨ What It Does
 
-- **Node.js** `>= 20.0.0`
-- A Discord bot application from the [Discord Developer Portal](https://discord.com/developers/applications)
+No database. No web dashboard. No slash-command setup. Just drop it in and protect your server automatically:
+
+- 💥 **Stops Nukes** — Catches mass channel/role deletes, bans, kicks, prunes, and slow-drip attacks.
+- 🔐 **Blocks Escalations** — Auto-reverts unauthorized `Administrator`, dangerous permission, overwrite, and AutoMod changes.
+- 🚪 **Stops Join Raids** — Detects coordinated new **and** aged account join waves and enables Discord's native raid lock.
+- 🧹 **Cleans Spam & Rogue Webhooks** — Handles message floods, copy-paste raids, invites, edit-injected links, hijacked webhooks, and external app abuse.
+- 🐢 **Adaptive Slowmode & Recovery** — Raises slowmode during floods, safely steps it back down when calm, and recreates deleted channel shells.
 
 ---
 
-## Step-by-Step Setup
+## 🚀 Quick Start
 
-### 1. Discord Developer Portal Setup
-1. Create an Application → **Bot** tab → copy your **Bot Token**.
-2. Under **Privileged Gateway Intents**, enable **both**:
-   - **Server Members Intent** (`GuildMembers`) — required for join raids, bot-add permission checks, tenure, and quarantine.
-   - **Message Content Intent** (`MessageContent`) — required for spam, invite, masked-link, dedupe, and edit-diff inspection.
-3. Under **OAuth2 → URL Generator**:
-   - Scopes: `bot`
-   - Bot Permissions (recommended minimum for full protection):
-     - `Administrator` *(simplest for full anti-nuke & overwrite recovery)*, **OR** grant all of:
-     - `View Audit Log`, `Manage Server`, `Manage Roles`, `Manage Channels`, `Manage Webhooks`, `Kick Members`, `Ban Members`, `Moderate Members`, `Manage Messages`, `Manage Threads`, `Read Message History`, `View Channels`.
+### 1️⃣ Create Your Bot in Discord
 
-### 2. Discord Role Hierarchy Setup (Critical!)
+1. Go to the [Discord Developer Portal](https://discord.com/developers/applications) and create an application.
+2. Open the **Bot** tab and copy your **Bot Token**.
+3. Under **Privileged Gateway Intents**, turn **ON** both:
+   - ✅ **Server Members Intent**
+   - ✅ **Message Content Intent**
+4. Open **OAuth2 → URL Generator**:
+   - Check scope: `bot`
+   - Permissions: **`Administrator`** *(easiest)* — **OR** all of:
+     `View Audit Log`, `Manage Server`, `Manage Roles`, `Manage Channels`, `Manage Webhooks`, `Kick Members`, `Ban Members`, `Moderate Members`, `Manage Messages`, `Manage Threads`, `Read Message History`, `View Channels`.
+5. Invite the bot to your server using the generated URL.
 
-Discord **strictly enforces** role position from top to bottom. No bot can ban, kick, timeout, or strip roles from anyone whose highest role sits **at or above** the bot's role.
+---
+
+### 2️⃣ Place the Bot Role at the Top (Very Important!)
+
+Discord only lets a bot stop users and bots whose highest role is **below** it. Drag the Antinuke Bot role right under the Server Owner:
 
 ```text
-[ 1 ]  Server Owner                    ← Always immune (cannot be touched by any bot)
-[ 2 ]  Antinuke Bot (bot role)         ← PUT ANTINUKE BOT RIGHT HERE (as high as possible!)
-[ 3 ]  Co-Owner / Head Admin           ← Can be stopped if compromised
-[ 4 ]  Admin / Mod / Staff Roles       ← Can be quarantined / banned / reverted
-[ 5 ]  Other Bots (Ticket / Music etc.)← Can be contained if compromised
-[ 6 ]  Member / Booster / Default      ← Managed normally
-[ 7 ]  @everyone
+👑 [ 1 ]  Server Owner                     (always immune)
+🛡️ [ 2 ]  Antinuke Bot                     ◄── PUT IT RIGHT HERE!
+⭐ [ 3 ]  Co-Owner / Head Admin            (can be stopped if hacked)
+🔨 [ 4 ]  Admin / Mod / Staff Roles        (can be reverted / quarantined)
+🤖 [ 5 ]  Other Bots (Ticket / Music etc.) (can be contained if hijacked)
+👥 [ 6 ]  Members / Boosters
+🌐 [ 7 ]  @everyone
 ```
 
-**Common mistakes to avoid:**
-- **Putting Antinuke Bot below Admin/Mod roles:** A compromised admin or mod bot **cannot** be stripped, kicked, or banned by Antinuke Bot.
-- **Putting Antinuke Bot below another bot's managed role:** Antinuke Bot cannot edit that bot's integration permissions or remove it if hijacked.
-- **Leaving missing permissions:** On startup (`clientReady`) and `guildCreate`, Antinuke Bot logs a `PERM_AUDIT` warning listing every missing recommended permission.
-- **Server-level 2FA tip:** Enable **Require 2FA for moderator actions** in Discord *Server Settings → Safety Setup* alongside Antinuke Bot so stolen mod passwords cannot trigger destructive actions in the first place.
+> [!TIP]
+> Also enable **Require 2FA for moderator actions** in Discord *Server Settings → Safety Setup* for an extra layer of protection against stolen staff passwords.
 
-### 3. Install & Configure
+---
+
+### 3️⃣ Install & Configure
+
+Make sure you have **Node.js 20+** installed, then run:
 
 ```bash
 npm install
 cp .env.example .env
 ```
 
-Edit `.env`:
+Open `.env` and paste your bot token:
 
 ```env
 DISCORD_TOKEN=your-bot-token-here
@@ -99,72 +84,71 @@ LOG_LEVEL=info
 TRUSTED_BOT_IDS=
 ```
 
-| Variable | Default | Purpose |
-| :--- | :--- | :--- |
-| `DISCORD_TOKEN` | *(required)* | Bot token from the Discord Developer Portal. |
-| `DRY_RUN` | `true` (safe default if unset) | When `true`, logs every enforcement verdict without kicking, banning, deleting, or editing anything. Set `DRY_RUN=false` explicitly to enforce live. |
-| `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, or `error` (structured JSON lines). |
-| `TRUSTED_BOT_IDS` | *(empty)* | Optional comma-separated bot IDs (e.g. known mod bots). Grants wider ban/kick and plain-text flood budgets, while **still capping** channel/role deletes and `MemberPrune`. |
+---
 
-### 4. Verify & Run
+## ▶️ Start, Stop & Check
+
+| Action | Command | What It Does |
+| :--- | :--- | :--- |
+| 🧪 **Run Tests** | `npm test` | Verifies logic & runs the 50,000-event memory soak test. |
+| 🔍 **Syntax Check** | `npm run check` | Checks all JS files for syntax errors. |
+| 🟡 **Start Safe (Dry-Run)** | `npm run dry-run` | Logs what the bot *would* do without kicking, banning, or editing anything. |
+| 🟢 **Start Live Protection** | `npm start` | Runs live protection (make sure `DRY_RUN=false` in `.env` first). |
+| 🛑 **Stop the Bot** | `Ctrl + C` | Cleanly shuts down and restores bot-managed slowmodes (4s deadline). |
+
+### Recommended First-Time Flow
 
 ```bash
-# Run the full test & 50,000-event memory soak suite
+# 1. Make sure everything passes
 npm test
 
-# Start in safe dry-run mode first to inspect logs on your server
+# 2. Test safely on your server and watch the logs
 npm run dry-run
 
-# Once satisfied, set DRY_RUN=false in .env and start live protection
+# 3. Edit .env → set DRY_RUN=false, then go live!
 npm start
 ```
 
----
-
-## Tuning Policy Constants
-
-All thresholds, sliding windows, cache caps, TTLs, and recovery limits live in one place: [src/policy.js](src/policy.js).
-
-Highlights you may want to adjust for unusually large/small servers:
-- `POLICY.NUKE.LIMITS` — fast (`10–15s`) and slow (`2–5m`) action limits per category.
-- `POLICY.RAID` — `NEW_ACC_BAN_MS` (`6h`), `NEW_ACC_KICK_MS` (`48h`), `INCIDENT_LOCK_DURATION_MS` (`30m`).
-- `POLICY.SPAM` — flood/dupe/invite thresholds, `BOT_FLOOD_COUNT`, `EXT_APP_*` lock steps.
-- `POLICY.SLOWMODE.TIERS` — per-channel rate tiers (`0s / 5s / 15s / 60s`).
+> [!NOTE]
+> **Running 24/7 with PM2 (optional):**
+> ```bash
+> npm install -g pm2
+> pm2 start src/index.js --name antinuke   # Start in background
+> pm2 logs antinuke                        # Watch logs
+> pm2 restart antinuke                     # Restart after editing .env
+> pm2 stop antinuke                        # Stop cleanly
+> ```
 
 ---
 
-## Honest Zero-DB Limits
+## ⚙️ Configuration (`.env`)
 
-- **In-memory state resets on restart:** Snapshots, EMA baselines, probation timers, and slowmode tracking are rebuilt live on startup (`SIGINT`/`SIGTERM` restores bot-managed slowmodes in parallel with a 4s deadline).
-- **Deleted channel message history:** Discord permanently deletes messages when a channel is deleted; shell recreation restores structure, topic, position, slowmode, and overwrites — not old messages.
-- **No persistent whitelist UI:** Use `TRUSTED_BOT_IDS` in `.env` if you run very busy mod/ticket bots.
-
----
-
-## Project Layout
-
-```text
-rpdev-antinuke-bot/
-├── index.js                         # Convenience launcher (node index.js)
-├── src/
-│   ├── index.js                     # Env loading, logger, process signals
-│   ├── policy.js                    # Single source of truth for all limits, masks & TTLs
-│   ├── bot.js                       # Discord client, cache limits, event wiring, 5s tick
-│   ├── handlers/                    # Two-phase correlatedEvents + messagePipeline
-│   ├── primitives/                  # BoundedMap (LRU+TTL), SlidingWindow, EmaBaseline, Logger, Snowflake
-│   ├── discord/                     # Capabilities, Correlator, WebhookResolver, Snapshots, Profiler, DiffInspector, TextSignals
-│   ├── engines/                     # Posture, AntiNuke, AntiEscalation, AntiRaid, AntiSpam, Slowmode
-│   └── enforce/                     # Discord REST actions + P0-P3 EnforcementCoordinator
-└── test/                            # node:test suite (primitives, diffs, engines, 50k memory soak)
-```
+| Variable | Default | Description |
+| :--- | :--- | :--- |
+| `DISCORD_TOKEN` | *(required)* | Your bot token from the Discord Developer Portal. |
+| `DRY_RUN` | `true` | Keeps the bot in safe observe-only mode until you explicitly set `DRY_RUN=false`. |
+| `LOG_LEVEL` | `info` | Output detail: `debug`, `info`, `warn`, or `error` (JSON log lines). |
+| `TRUSTED_BOT_IDS` | *(empty)* | Optional comma-separated bot IDs for busy mod/ticket bots (wider ban/kick budget, still capped on deletes & prunes). |
 
 ---
 
-## Resource Profile
+## 🛟 Common Gotchas
 
-- **Low RAM:** `MessageManager: 0`, tight member/user caches (`300`), compact bitflag message edit cache (`{ h, f }`), and hard-bounded LRU/TTL maps swept every 5 seconds.
-- **Low CPU:** ASCII fast path skips Unicode `NFKC` and URL/invite regexes on ordinary chat; inline hash normalization avoids extra string allocations; coalesced audit & webhook REST calls prevent request storms.
+- **Bot isn't enforcing anything?** Check that `DRY_RUN=false` is set in `.env`. By default it stays in safe dry-run mode.
+- **Can't stop a compromised admin or bot?** Move the Antinuke Bot role **above** that role in *Server Settings → Roles*.
+- **Seeing `PERM_AUDIT` warnings on startup?** The bot logs any missing recommended permissions automatically when it starts or joins a server.
+- **Want to tweak thresholds or timers?** All limits live in one file: [`src/policy.js`](src/policy.js).
 
-## License
+---
 
-MIT © [Rp Dev Studios](https://ranvirpardeshi.vercel.app) — see [LICENSE](LICENSE)
+## 📘 Complete Technical Reference
+
+Looking for the full architecture, all 5 engines, posture state machine, exponential-decay heat math, exact dual-window limits, P0–P3 enforcement pipeline, project layout, and zero-DB trade-offs?
+
+👉 **Read [`ARCHITECTURE.md`](ARCHITECTURE.md)**
+
+---
+
+## 📄 License
+
+MIT © [Rp Dev Studios](https://ranvirpardeshi.vercel.app) — see [LICENSE](LICENSE).
